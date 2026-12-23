@@ -1,6 +1,6 @@
 # zruer 项目记忆库
 
-> 这是 zruer.com 工具集项目的「工作记忆」快照，供新的 AI 会话 / 其他账号快速了解项目并接手继续做。最后整理：2026-12-23。
+> 这是 zruer.com 工具集项目的「工作记忆」快照，供新的 AI 会话 / 其他账号快速了解项目并接手继续做。最后整理：2026-12-24。
 
 ## 一句话了解项目
 
@@ -10,18 +10,18 @@
 
 1. **README.md**（本文件）：入口 + 当前快照 + 怎么接手
 2. **MEMORY.md**：项目长期记忆 — 仓库与域名对照、线上状态、视觉/技术约定、发布链路、推送与 token 规范、测试验收约定、原电脑路径
-3. **logs/**：每日工作日志，从新到旧阅读（`2026-12-23.md` 最新）。记录了每个版本的实现要点、PRD 变更、提交哈希、验证结论与踩坑
+3. **logs/**：每日工作日志，从新到旧阅读（`2026-12-24.md` 最新）。记录了每个版本的实现要点、PRD 变更、提交哈希、验证结论与踩坑
 4. 准备改代码前，再读对应仓库里的 `PRD.md` 与 `README.md`（内容最权威）
 
-## 当前线上快照（2026-12-23）
+## 当前线上快照（2026-12-24）
 
 | 站点 | 仓库（`zruer-tools/`） | 当前版本 / 状态 |
 |---|---|---|
-| https://mindmap.zruer.com | `mind-map` | 轻导图 **v2.31**（结论标记名称自定义、复制节点为纯文本、行内格式浮动条、自动保存开关、多文件标签页、PNG/PDF/XMind 导出） |
+| https://mindmap.zruer.com | `mind-map` | 轻导图 **v2.32**（自定义标记改名只影响新标记、旧标签保留旧文本；Markdown 疑问带 `?` 前缀；复制节点纯文本、行内格式浮动条、自动保存开关、多文件标签页、PNG/PDF/XMind 导出） |
 | https://flowchart.zruer.com | `flow` | 流程图 **v1.0.0**（泳道/分组、行内文字格式、`Tab`/`Enter` 键盘续接、多标签、PNG/PDF/SVG/JSON 导出） |
 | https://textclean.zruer.com | `textclean` | 文档转换（`.docx`/`.txt` → Markdown 或轻导图 JSON） |
 | https://vector.zruer.com | `vector` | 图片转矢量（PNG/JPG/WebP → SVG，VTracer WASM 本地描摹） |
-| https://zruer.com | `zruer-home` | 门户 **V1.3.12**；`/changelog` 20 条更新、按 6 个标签分类（全部 / 思维导图 / 流程图 / 文档转换 / 图片转矢量 / 门户站点） |
+| https://zruer.com | `zruer-home` | 门户 **V1.3.13**；`/changelog` 21 条更新、按 6 个标签分类（全部 21 / 思维导图 16 / 流程图 1 / 文档转换 1 / 图片转矢量 1 / 门户站点 8） |
 
 部署：Cloudflare Workers，5 个 Worker（`mindmap` / `flow` / `textclean` / `vector` / `home`），纯静态资源（`wrangler.jsonc` 只有 `assets`），Build command 留空、Deploy command `npx wrangler deploy`；静态资源不消耗每日 10 万次 Worker 请求配额。
 
@@ -30,7 +30,7 @@
 - 记忆库仓库：https://github.com/zruer-tools/memory
 - README 原文：https://raw.githubusercontent.com/zruer-tools/memory/main/README.md
 - 长期记忆原文：https://raw.githubusercontent.com/zruer-tools/memory/main/MEMORY.md
-- 最新日志：https://raw.githubusercontent.com/zruer-tools/memory/main/logs/2026-12-23.md
+- 最新日志：https://raw.githubusercontent.com/zruer-tools/memory/main/logs/2026-12-24.md
 - 工具源码仓库：`https://github.com/zruer-tools/mind-map`、`.../flow`、`.../textclean`、`.../vector`、`.../zruer-home`
 
 ## 给新方（AI 会话）的开场提示
