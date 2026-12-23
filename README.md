@@ -1,0 +1,47 @@
+# zruer 项目记忆库
+
+> 这是 zruer.com 工具集项目的「工作记忆」快照，供新的 AI 会话 / 其他账号快速了解项目并接手继续做。最后整理：2026-12-23。
+
+## 一句话了解项目
+
+`zruer.com` 是个人独立工具站：**轻导图（思维导图）、流程图、文档转换、图片转矢量** 四款本地工具 + 门户站，全部纯静态、零构建、无登录、数据留在用户本机；源码放在 GitHub 组织 `zruer-tools`，推送 `main` 后由 Cloudflare Workers Builds 自动部署到各自子域名。
+
+## 阅读顺序
+
+1. **README.md**（本文件）：入口 + 当前快照 + 怎么接手
+2. **MEMORY.md**：项目长期记忆 — 仓库与域名对照、线上状态、视觉/技术约定、发布链路、推送与 token 规范、测试验收约定、原电脑路径
+3. **logs/**：每日工作日志，从新到旧阅读（`2026-12-23.md` 最新）。记录了每个版本的实现要点、PRD 变更、提交哈希、验证结论与踩坑
+4. 准备改代码前，再读对应仓库里的 `PRD.md` 与 `README.md`（内容最权威）
+
+## 当前线上快照（2026-12-23）
+
+| 站点 | 仓库（`zruer-tools/`） | 当前版本 / 状态 |
+|---|---|---|
+| https://mindmap.zruer.com | `mind-map` | 轻导图 **v2.31**（结论标记名称自定义、复制节点为纯文本、行内格式浮动条、自动保存开关、多文件标签页、PNG/PDF/XMind 导出） |
+| https://flowchart.zruer.com | `flow` | 流程图 **v1.0.0**（泳道/分组、行内文字格式、`Tab`/`Enter` 键盘续接、多标签、PNG/PDF/SVG/JSON 导出） |
+| https://textclean.zruer.com | `textclean` | 文档转换（`.docx`/`.txt` → Markdown 或轻导图 JSON） |
+| https://vector.zruer.com | `vector` | 图片转矢量（PNG/JPG/WebP → SVG，VTracer WASM 本地描摹） |
+| https://zruer.com | `zruer-home` | 门户 **V1.3.12**；`/changelog` 20 条更新、按 6 个标签分类（全部 / 思维导图 / 流程图 / 文档转换 / 图片转矢量 / 门户站点） |
+
+部署：Cloudflare Workers，5 个 Worker（`mindmap` / `flow` / `textclean` / `vector` / `home`），纯静态资源（`wrangler.jsonc` 只有 `assets`），Build command 留空、Deploy command `npx wrangler deploy`；静态资源不消耗每日 10 万次 Worker 请求配额。
+
+## 快速链接
+
+- 记忆库仓库：https://github.com/zruer-tools/memory
+- README 原文：https://raw.githubusercontent.com/zruer-tools/memory/main/README.md
+- 长期记忆原文：https://raw.githubusercontent.com/zruer-tools/memory/main/MEMORY.md
+- 最新日志：https://raw.githubusercontent.com/zruer-tools/memory/main/logs/2026-12-23.md
+- 工具源码仓库：`https://github.com/zruer-tools/mind-map`、`.../flow`、`.../textclean`、`.../vector`、`.../zruer-home`
+
+## 给新方（AI 会话）的开场提示
+
+可直接复制给新的助手：
+
+> 请先阅读 https://raw.githubusercontent.com/zruer-tools/memory/main/README.md 和 https://raw.githubusercontent.com/zruer-tools/memory/main/MEMORY.md ，了解 zruer.com 工具集项目（仓库、域名、部署链路、工作约定）。然后我接下来要做什么，你先读对应仓库的 PRD.md；需要细节再查 logs/ 里的每日记录。改动流程遵循：本地实现 → 无头 Chrome 验证 → 本地提交 → 我确认后再推送上线 → 核对线上 → 更新门户补丁记录。
+
+## 维护说明
+
+- 本库内容源自原电脑的工作记忆（`E:/zruer/.workbuddy/memory/`）：`MEMORY.md` 为长期记忆，`logs/` 为每日日志副本。
+- **已脱敏**：日志里出现过的 GitHub token 片段已替换为 `[token 已脱敏]`；本库不含任何密钥、密码或私人资料。
+- 日志中的本地路径（`E:/zruer/...`、`C:/Users/xx/AppData/Local/Temp/pptr/...`）、测试脚本文件名仅适用于原电脑，换电脑/换账号后按新环境调整即可；PRD/README 在各工具仓库内也有一份。
+- 更新方式：修改后提交到 `main`（直接 push，或按 MEMORY.md §5 用 GitHub API 推送）。
