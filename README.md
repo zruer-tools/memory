@@ -21,7 +21,7 @@
 | https://flowchart.zruer.com | `flow` | 流程图 **v1.0.0**（泳道/分组、行内文字格式、`Tab`/`Enter` 键盘续接、多标签、PNG/PDF/SVG/JSON 导出） |
 | https://textclean.zruer.com | `textclean` | 文档转换（`.docx`/`.txt` → Markdown 或轻导图 JSON） |
 | https://vector.zruer.com | `vector` | 图片转矢量（PNG/JPG/WebP → SVG，VTracer WASM 本地描摹） |
-| https://zruer.com | `zruer-home` | 门户 **V1.3.14**；`/changelog` 22 条更新、按 6 个标签分类（全部 22 / 思维导图 16 / 流程图 1 / 文档转换 1 / 图片转矢量 1 / 门户站点 9）；支持页有 **QQ 交流群 629057707** |
+| https://zruer.com | `zruer-home` | 门户 **V1.3.15**；`/changelog` 23 条更新、按 6 个标签分类（全部 23 / 思维导图 16 / 流程图 2 / 文档转换 1 / 图片转矢量 1 / 门户站点 10）；支持页有 **QQ 交流群 629057707**；教程两篇：`/guide.html` 轻导图、`/flow-guide.html` 流程图 |
 
 部署：Cloudflare Workers，5 个 Worker（`mindmap` / `flow` / `textclean` / `vector` / `home`），纯静态资源（`wrangler.jsonc` 只有 `assets`），Build command 留空、Deploy command `npx wrangler deploy`；静态资源不消耗每日 10 万次 Worker 请求配额。
 
