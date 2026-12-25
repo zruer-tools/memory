@@ -59,7 +59,7 @@
 - 无头 Chrome：`puppeteer-core` + 本机 Chrome（`C:/Program Files/Google/Chrome/Application/chrome.exe`），测试脚本放临时目录（原电脑 `C:/Users/xx/AppData/Local/Temp/pptr/`）。
 - 本地预览：`python -m http.server <port>` 或各工具自带 `preview.mjs`（vector 8788）；file:// 下 pushState / Worker / 选择器行为不同，涉及地址栏或 Web Worker 的测试要用 http。
 - 每个改动在本地做自动化探针：功能主流程 + 回归 + `1280–1920` 布局无横向溢出 + `390` 移动端只读无溢出 + 无控制台报错；截图目检视觉。上线后再跑一次关键路径的线上验证。
-- **工作流**：先澄清需求（一次确认一个缺口）→ 实现并本地验证 → 更新 PRD/README（工具仓库）→ 本地 git 提交 → **等用户本地试用确认** → 推送并核对线上 → 更新门户补丁记录与记忆日志。用户默认中文，喜欢结构清晰（表格/分块），注重细节与不打扰。
+- **工作流**：先澄清需求（一次确认一个缺口）→ 实现并本地验证 → 更新 PRD/README（工具仓库）→ 本地 git 提交 → **等用户本地试用确认** → 推送并核对线上 → 更新门户补丁记录与记忆日志（**并同步记忆库**：把 `MEMORY.md`、`README.md` 的线上快照、`logs/YYYY-MM-DD.md` 复制到 `E:/zruer/memory/`，`git -c core.autocrlf=false` 提交并 push 到 `zruer-tools/memory`，其他账号即可从 GitHub 直接读到最新内容）。用户默认中文，喜欢结构清晰（表格/分块），注重细节与不打扰。
 - 测试小坑：Puppeteer `page.mouse.click(x,y,{clickCount:2})` 不触发 dblclick（需两次 down/up，clickCount 1 再 2）；后台页用 `page.evaluate(el.click())`；`python -m http.server` 单线程，串行跑测试；file:// 下 `pushState` 会抛错（代码里已 try/catch）；轻导图 localStorage 键前缀多为 `mindmap.`，流程图为 `flowchart.`。
 
 ## 7. 原电脑常用路径（换电脑后按新环境调整）
